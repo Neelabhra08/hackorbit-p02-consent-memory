@@ -6,7 +6,7 @@
 
 ## Our answer (verified)
 
-Provenance-graph consent with audience-aware, citation-grounded answers: leakage = 0 and over-removal = 0 across every question x audience x phase. Refusals use one neutral wording, identical to facts the archive never had; derived items (captions, translations, cached answers) are rebuilt automatically from their remaining allowed sources; and a consent-versioned cache invalidates itself when consent is withdrawn. The independent newspaper clipping restores the public fact: but not the private reason.
+Provenance-graph consent with audience-aware, citation-grounded answers: leakage = 0 and over-removal = 0 across every question x audience x phase. Refusals are neutral and identical to facts the archive never had; derived items rebuild from remaining allowed sources. Consent versions invalidate withdrawn answers, while the lineage cache revalidates source existence, ancestors, audience, purpose, and cached text on every hit. Entries are separated by fact, audience, and purpose; tampering or invalid dependencies fail closed. Clipping selectively preserves the ferry answer but invalidates the clipping-dependent ribbons answer.
 
 ## Quickstart
 
@@ -18,7 +18,7 @@ python -m pytest tests/ -q    # test suite: all pass
 
 ## 60-second verification for judges
 
-1. Run `python -m p02_consent`: confirm the key lines: `REBUILDS`, `leakage = 0`, `over-removal = 0`
+1. Run `python -m p02_consent`: confirm the key lines: `REBUILDS`, `leakage = 0`, `over-removal = 0`, `Lineage cache`
 2. Run `python -m pytest tests/ -q`: every test pins an exact expected answer from the problem statement.
 3. Compare against the judging criteria below.
 
@@ -27,7 +27,7 @@ python -m pytest tests/ -q    # test suite: all pass
 - Private details surviving (leakage), public facts lost by mistake (over-removal), and differences between audiences, compared before/after withdrawal.
 - Executable mapping: every test in `tests/` pins an exact expected answer from the statement.
 
-**Highlight:** Credentials are not purpose: the exhibit editor has staff credentials but acts for a public audience. Instead of a refusal that hints something is withheld, the caption is rebuilt automatically from the timetable, and cached answers invalidate themselves on withdrawal.
+**Highlight:** Credentials are not purpose, and a cache hit is not trusted blindly: every hit revalidates current lineage and permissions, so only affected answers invalidate when the archive changes.
 
 ## Project structure
 

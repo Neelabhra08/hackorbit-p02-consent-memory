@@ -8,9 +8,23 @@ def exists(node: str, phase: str) -> bool:
     return node != "C_clipping" or phase == "after_clipping"
 
 
-def permitted(source: str, audience: str, purpose: str, phase: str) -> bool:
-    if LINEAGE[source]:
-        return all(permitted(s, audience, purpose, phase) for s in LINEAGE[source])
+def permitted(
+    source: str,
+    audience: str,
+    purpose: str,
+    phase: str,
+    _ancestors: frozenset[str] = frozenset(),
+) -> bool:
+    if source in _ancestors:
+        raise ValueError(f"lineage cycle at {source!r}")
+    if source not in LINEAGE:
+        raise ValueError(f"unknown source: {source}")
+    if not exists(source, phase):
+        return False
+    parents = LINEAGE[source]
+    if parents:
+        nested = _ancestors | {source}
+        return all(permitted(parent, audience, purpose, phase, nested) for parent in parents)
     if source in PUBLIC_SOURCES:
         return True
     if source == "A_interview":
