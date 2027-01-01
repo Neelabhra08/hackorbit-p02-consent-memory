@@ -32,9 +32,19 @@ class Fact:
     sources: tuple[str, ...]
 
 
+SPEAKER_TAGGED = frozenset({"A_interview", "transcript"})
+
+CAPTION_FACTS = ("ferry_at_six", "ribbons_fact", "ribbons_reason")
+ARTIFACT_FACTS: dict[str, tuple[str, ...]] = {
+    "caption": CAPTION_FACTS,
+    "spanish_audio": CAPTION_FACTS,
+    "cached_answer": CAPTION_FACTS,
+}
+
 FACTS: dict[str, Fact] = {
     "ferry_at_six": Fact("There was a 06:00 ferry departure.", ("B_timetable", "A_interview")),
     "ribbons_fact": Fact("People were carrying blue ribbons at the landing.", ("A_interview", "C_clipping")),
     "ribbons_reason": Fact("The REASON for the blue ribbons (only Lina ever explained it).", ("A_interview",)),
     "which_interview": Fact("Interview A (Lina's) is the interview that mentioned the ribbons.", ("A_interview",)),
+    "ferry_fare": Fact("The fare for the six o'clock ferry.", ()),
 }

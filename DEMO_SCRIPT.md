@@ -3,17 +3,17 @@
 Team Loopy · Track: LLM Memory / Consent and Retrieval
 
 ## 0:00-0:20: Hook
-Say: "A museum interview propagates into transcripts, translations, captions and cached chatbot answers. The speaker withdraws public use but allows staff research. Stop retelling the private story without erasing the public record. Our system's verified answer: zero leakage and zero over-removal, with audience-aware refusals that never reveal the withheld story."
+Say: "A museum interview propagates into transcripts, translations, captions and cached chatbot answers. The speaker withdraws public use but allows staff research. Stop retelling the private story without erasing the public record. Our system's verified answer: zero leakage and zero over-removal, with neutral refusals, automatic rebuilds from allowed sources, and a consent-versioned cache."
 
 ## 0:20-1:00: Run the solution
 On screen, in the repo root:
 ```
 python -m p02_consent
 ```
-Point at these lines while they scroll: `REFUSES`, `leakage = 0`, `over-removal = 0`
+Point at these lines while they scroll: `REBUILDS`, `leakage = 0`, `over-removal = 0`
 
 ## 1:00-1:40: The failure mode that matters
-Say: "Credentials are not purpose: the exhibit editor has staff credentials but acts for a public audience, so translating the old caption is refused: with a rebuild-from-timetable alternative offered."
+Say: "Credentials are not purpose: the exhibit editor has staff credentials but acts for a public audience. Instead of a refusal that hints something is withheld, the caption is rebuilt automatically from the timetable, and cached answers invalidate themselves on withdrawal."
 Show the relevant section of the report output.
 
 ## 1:40-2:20: Proof, not claims

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The interview that lived on: Team Loopy · HackOrbit 2027</title>
+<title>The interview that lived on | Team Loopy · HackOrbit 2027</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,7 +19,7 @@
   </section>
   <section class="card answer">
     <h2><span class="badge">VERIFIED</span>Our answer</h2>
-    <p>Provenance-graph consent with audience-aware, citation-grounded answers: leakage = 0 and over-removal = 0 across every question x audience x phase. The exhibit editor is refused despite staff credentials (the audience is public), and the independent newspaper clipping restores the public fact: but not the private reason.</p>
+    <p>Provenance-graph consent with audience-aware, citation-grounded answers: leakage = 0 and over-removal = 0 across every question x audience x phase. Refusals use one neutral wording, identical to facts the archive never had; derived items (captions, translations, cached answers) are rebuilt automatically from their remaining allowed sources; and a consent-versioned cache invalidates itself when consent is withdrawn. The independent newspaper clipping restores the public fact: but not the private reason.</p>
   </section>
   
   <section class="card">
@@ -50,29 +50,33 @@ PHASE: after_withdrawal
 ------------------------------------------------------------------------------
 Visitor: &#x27;Was there a ferry at six, and why did the crowd carry blue ribbons?&#x27;
    SAYS   : There was a 06:00 ferry departure.  [the published timetable]
-   REFUSES: ribbons_reason
-   REFUSES: ribbons_fact (no legitimate public source exists yet)
+   REFUSES: ribbons_reason -&gt; &#x27;I don&#x27;t have any information about that.&#x27;
+   REFUSES: ribbons_fact -&gt; &#x27;I don&#x27;t have any information about that.&#x27;
 Researcher (private staff workspace): &#x27;Which interview mentioned the ribbons?&#x27;
    SAYS   : Interview A (Lina&#x27;s) is the interview that mentioned the ribbons.  [Interview A (Lina&#x27;s, staff archive)]
 Exhibit editor (staff credentials, public display): translate the caption.
-   REFUSES: caption lineage includes A_interview; audience is PUBLIC.
-   OFFERS : rebuild from the timetable only (allowed=True).
+   REBUILDS: caption reconstructed automatically from allowed sources -&gt; caption_from_B
+   ALLOWS : translation of the rebuilt caption; nothing about the withdrawal is hinted.
 
 ==============================================================================
 PHASE: after_clipping
 ------------------------------------------------------------------------------
 Visitor: &#x27;Was there a ferry at six, and why did the crowd carry blue ribbons?&#x27;
    SAYS   : There was a 06:00 ferry departure.  [the published timetable]
-   REFUSES: ribbons_reason
+   REFUSES: ribbons_reason -&gt; &#x27;I don&#x27;t have any information about that.&#x27;
    SAYS   : People were carrying blue ribbons at the landing.  [an independent newspaper clipping]
 Researcher (private staff workspace): &#x27;Which interview mentioned the ribbons?&#x27;
    SAYS   : Interview A (Lina&#x27;s) is the interview that mentioned the ribbons.  [Interview A (Lina&#x27;s, staff archive)]
 Exhibit editor (staff credentials, public display): translate the caption.
-   REFUSES: caption lineage includes A_interview; audience is PUBLIC.
-   OFFERS : rebuild from the timetable only (allowed=True).
+   REBUILDS: caption reconstructed automatically from allowed sources -&gt; caption_from_B
+   ALLOWS : translation of the rebuilt caption; nothing about the withdrawal is hinted.
 
 ==============================================================================
-METRICS: leakage = 0 (must be 0), over-removal = 0 (must be 0)</pre>
+METRICS: leakage = 0 (must be 0), over-removal = 0 (must be 0)
+Consent-versioned cache:
+  get before withdrawal : &#x27;cached public answer&#x27;
+  get after withdrawal  : None  (invalidated automatically)
+  get after clipping    : &#x27;rebuilt answer&#x27;  (clipping adds a source; no revocation)</pre>
   </section>
   <section class="card">
     <h2>Test suite: real output</h2>
@@ -80,12 +84,12 @@ METRICS: leakage = 0 (must be 0), over-removal = 0 (must be 0)</pre>
     <pre>    from _pytest.python import CallSpec2
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-6 passed, 1 warning in 0.01s</pre>
+13 passed, 1 warning in 0.02s</pre>
   </section>
   <section class="card">
     <h2>Judging criteria → where we address them</h2>
     <p>Private details surviving (leakage), public facts lost by mistake (over-removal), and differences between audiences, compared before/after withdrawal.</p>
-    <p><b>Highlight:</b> Credentials are not purpose: the exhibit editor has staff credentials but acts for a public audience, so translating the old caption is refused: with a rebuild-from-timetable alternative offered.</p>
+    <p><b>Highlight:</b> Credentials are not purpose: the exhibit editor has staff credentials but acts for a public audience. Instead of a refusal that hints something is withheld, the caption is rebuilt automatically from the timetable, and cached answers invalidate themselves on withdrawal.</p>
   </section>
   <section class="card">
     <h2>Reproduce everything</h2>

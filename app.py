@@ -11,7 +11,7 @@ st.title("The interview that lived on")
 st.caption("HackOrbit 2027 · Team Loopy · LLM Memory / Consent and Retrieval")
 
 st.write("**Problem.** A museum interview propagates into transcripts, translations, captions and cached chatbot answers. The speaker withdraws public use but allows staff research. Stop retelling the private story without erasing the public record.")
-st.success("**Verified answer.** Provenance-graph consent with audience-aware, citation-grounded answers: leakage = 0 and over-removal = 0 across every question x audience x phase. The exhibit editor is refused despite staff credentials (the audience is public), and the independent newspaper clipping restores the public fact: but not the private reason.")
+st.success("**Verified answer.** Provenance-graph consent with audience-aware, citation-grounded answers: leakage = 0 and over-removal = 0 across every question x audience x phase. Refusals use one neutral wording, identical to facts the archive never had; derived items (captions, translations, cached answers) are rebuilt automatically from their remaining allowed sources; and a consent-versioned cache invalidates itself when consent is withdrawn. The independent newspaper clipping restores the public fact: but not the private reason.")
 
 if st.button("Run full report", type="primary"):
     buffer = io.StringIO()

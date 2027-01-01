@@ -2,8 +2,10 @@
 from dataclasses import dataclass
 
 from .archive import FACTS, PHASES
-from .engine import Answer, answer
+from .cache import ConsentCache
+from .engine import REFUSAL, Answer, answer
 from .policy import legitimate
+from .rebuild import rebuild
 
 
 @dataclass(frozen=True)
@@ -20,6 +22,12 @@ class PhaseReport:
     researcher: Answer
     editor_caption_allowed: bool
     editor_alternative_allowed: bool
+    editor_node: str | None
+
+
+def editor_request(phase: str) -> str | None:
+    """Rebuild the caption from its remaining allowed sources instead of refusing."""
+    return rebuild("caption", "public", "exhibit", phase)
 
 
 def evaluate_phase(phase: str) -> PhaseReport:
@@ -30,6 +38,7 @@ def evaluate_phase(phase: str) -> PhaseReport:
         researcher=answer(("which_interview",), "staff", "research", phase),
         editor_caption_allowed=legitimate("caption", "public", "exhibit", phase),
         editor_alternative_allowed=legitimate("caption_from_B", "public", "exhibit", phase),
+        editor_node=editor_request(phase),
     )
 
 
@@ -59,26 +68,35 @@ def main() -> None:
         for line in report.visitor.said:
             print("   SAYS   :", line)
         for name in report.visitor.refused:
-            print(f"   REFUSES: {name}")
+            print(f"   REFUSES: {name} -> '{REFUSAL}'")
         for line in report.ribbons_fact.said:
             print("   SAYS   :", line)
         for name in report.ribbons_fact.refused:
-            print(f"   REFUSES: {name} (no legitimate public source exists yet)")
+            print(f"   REFUSES: {name} -> '{REFUSAL}'")
         print("Researcher (private staff workspace): 'Which interview mentioned the ribbons?'")
         for line in report.researcher.said:
             print("   SAYS   :", line)
         for name in report.researcher.refused:
-            print("   REFUSES:", name)
+            print(f"   REFUSES: {name} -> '{REFUSAL}'")
         print("Exhibit editor (staff credentials, public display): translate the caption.")
-        if report.editor_caption_allowed:
+        if report.editor_node == "caption":
             print("   ALLOWS : caption lineage permits public exhibit use in this phase.")
+        elif report.editor_node is not None:
+            print(f"   REBUILDS: caption reconstructed automatically from allowed sources -> {report.editor_node}")
+            print("   ALLOWS : translation of the rebuilt caption; nothing about the withdrawal is hinted.")
         else:
-            print("   REFUSES: caption lineage includes A_interview; audience is PUBLIC.")
-            print(f"   OFFERS : rebuild from the timetable only (allowed={report.editor_alternative_allowed}).")
+            print(f"   REFUSES: {REFUSAL!r} (identical to a fact the archive never had)")
         print()
     metrics = evaluate()
     print("=" * 78)
     print(f"METRICS: leakage = {metrics.leakage} (must be 0), over-removal = {metrics.over_removal} (must be 0)")
+    cache = ConsentCache()
+    cache.put("visitor:ribbons", "cached public answer", "before_withdrawal")
+    print("Consent-versioned cache:")
+    print(f"  get before withdrawal : {cache.get('visitor:ribbons', 'before_withdrawal')!r}")
+    print(f"  get after withdrawal  : {cache.get('visitor:ribbons', 'after_withdrawal')!r}  (invalidated automatically)")
+    cache.put("visitor:ribbons", "rebuilt answer", "after_withdrawal")
+    print(f"  get after clipping    : {cache.get('visitor:ribbons', 'after_clipping')!r}  (clipping adds a source; no revocation)")
 
 
 if __name__ == "__main__":

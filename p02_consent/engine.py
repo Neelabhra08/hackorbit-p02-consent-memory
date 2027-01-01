@@ -4,7 +4,12 @@ from dataclasses import dataclass
 from .archive import FACTS, LABEL_PUBLIC, LABEL_STAFF
 from .policy import legitimate
 
-REFUSAL = "I don't have a source I'm allowed to share for that part."
+REFUSAL = "I don't have any information about that."
+
+
+def refusal_text() -> str:
+    """One neutral wording for withheld facts AND facts the archive never had."""
+    return REFUSAL
 
 
 @dataclass(frozen=True)
