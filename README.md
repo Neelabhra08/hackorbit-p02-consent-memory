@@ -29,4 +29,4 @@ Every test pins an exact expected answer from the statement.
 
 - **Repository:** https://github.com/Neelabhra08/hackorbit-p02-consent-memory
 - **Live project:** https://neelabhra08.github.io/hackorbit-p02-consent-memory/
-- **Demo video:** _(add YouTube link after recording: see DEMO_SCRIPT.md)_
+- **Demo video:** https://drive.google.com/file/d/1RwB4Xn5oLit52va3bGRIq_wFTfH72que/view
