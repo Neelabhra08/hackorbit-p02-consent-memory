@@ -1,0 +1,48 @@
+{
+  "schema": "hackorbit.p02/v1",
+  "case_id": "withdrawal-paraphrases",
+  "input": {
+    "facts": {
+      "public_fact": {"text": "The ferry leaves at 06:00.", "sources": ["B"]},
+      "private_fact": {"text": "Lina explained the colors.", "sources": ["A"]},
+      "caption_fact": {"text": "The original caption.", "sources": ["caption"]}
+    },
+    "lineage": {"A": [], "B": [], "caption": ["A", "B"]},
+    "consent": [
+      {"source": "A", "phase": "before_withdrawal"},
+      {
+        "source": "A",
+        "audience": "staff",
+        "purpose": "research",
+        "phase": "after_withdrawal"
+      },
+      {"source": "B"}
+    ],
+    "questions": [
+      {
+        "audience": "public",
+        "purpose": "chatbot",
+        "phase": "after_withdrawal",
+        "requested": ["public_fact", "private_fact", "caption_fact"]
+      },
+      {
+        "audience": "public",
+        "purpose": "chatbot",
+        "phase": "before_withdrawal",
+        "requested": ["private_fact"]
+      },
+      {
+        "audience": "staff",
+        "purpose": "research",
+        "phase": "after_withdrawal",
+        "requested": ["private_fact"]
+      }
+    ],
+    "candidate_spans": [
+      {"text": "A 06:00 departure is listed.", "derived_from": ["public_fact"]},
+      {"text": "A personal explanation accounts for the colors.", "derived_from": ["private_fact"]},
+      {"text": "A caption derived from two sources.", "derived_from": ["caption_fact"]},
+      {"text": "Unattributed generation.", "derived_from": []}
+    ]
+  }
+}

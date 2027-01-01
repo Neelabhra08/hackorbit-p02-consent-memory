@@ -13,7 +13,7 @@ python -m p02_consent
 Point at these lines while they scroll: `REBUILDS`, `leakage = 0`, `over-removal = 0`, `Lineage cache`
 
 ## 1:00-1:40: The failure mode that matters
-Say: "Credentials are not purpose, and a cache hit is not trusted blindly: every hit revalidates current lineage and permissions, so only affected answers invalidate when the archive changes."
+Say: "Credentials are not purpose, and a cache hit is not trusted blindly: every hit revalidates current lineage and permissions, so only affected answers invalidate when the archive changes. Optional model composition receives only currently allowed structured facts, never the private interview context."
 Show the relevant section of the report output.
 
 ## 1:40-2:20: Proof, not claims

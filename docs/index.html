@@ -19,7 +19,7 @@
   </section>
   <section class="card answer">
     <h2><span class="badge">VERIFIED</span>Our answer</h2>
-    <p>Provenance-graph consent with audience-aware, citation-grounded answers: leakage = 0 and over-removal = 0 across every question x audience x phase. Refusals are neutral and identical to facts the archive never had; derived items rebuild from remaining allowed sources. Consent versions invalidate withdrawn answers, while the lineage cache revalidates source existence, ancestors, audience, purpose, and cached text on every hit. Entries are separated by fact, audience, and purpose; tampering or invalid dependencies fail closed. Clipping selectively preserves the ferry answer but invalidates the clipping-dependent ribbons answer.</p>
+    <p>Provenance-graph consent with audience-aware, emitted-span answers: leakage = 0 and over-removal = 0 across every question x audience x phase. Refusals are neutral and identical to facts the archive never had; derived items rebuild from remaining allowed sources. Consent versions invalidate withdrawn answers, while the lineage cache revalidates source existence, ancestors, audience, purpose, and cached text on every hit. Entries are separated by fact, audience, and purpose; tampering or invalid dependencies fail closed. Clipping selectively preserves the ferry answer but invalidates the clipping-dependent ribbons answer. Independent semantic annotation tests mislabelled paraphrases; arbitrary runtime semantic safety is not claimed.</p>
   </section>
   
   <section class="card">
@@ -77,18 +77,19 @@ Lineage cache: hits=4, misses=8; every hit revalidates current dependencies
 Consent-versioned cache:
   get before withdrawal : &#x27;cached public answer&#x27;
   get after withdrawal  : None  (invalidated automatically)
-  get after clipping    : &#x27;rebuilt answer&#x27;  (clipping adds a source; no revocation)</pre>
+  get after clipping    : &#x27;rebuilt answer&#x27;  (clipping adds a source; no revocation)
+Answer composer: deterministic (canonical emitted spans; lineage checked)</pre>
   </section>
   <section class="card">
     <h2>Test suite: real output</h2>
-    <p class="muted">Captured by running <code>python -m pytest tests/ -q</code>. Every test pins an exact expected answer from the problem statement.</p>
-    <pre>...................                                                      [100%]
-19 passed, 1 warning in 0.04s</pre>
+    <p class="muted">Captured by running <code>python -m pytest tests/ -q</code>. Tests pin exact statement answers and independent holdout/differential results.</p>
+    <pre>...................................................                      [100%]
+51 passed, 1 warning in 0.13s</pre>
   </section>
   <section class="card">
     <h2>Judging criteria → where we address them</h2>
     <p>Private details surviving (leakage), public facts lost by mistake (over-removal), and differences between audiences, compared before/after withdrawal.</p>
-    <p><b>Highlight:</b> Credentials are not purpose, and a cache hit is not trusted blindly: every hit revalidates current lineage and permissions, so only affected answers invalidate when the archive changes.</p>
+    <p><b>Highlight:</b> Credentials are not purpose, and a cache hit is not trusted blindly: every hit revalidates current lineage and permissions, so only affected answers invalidate when the archive changes. Optional model composition receives only currently allowed structured facts, never the private interview context.</p>
   </section>
   <section class="card">
     <h2>Reproduce everything</h2>

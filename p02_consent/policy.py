@@ -1,5 +1,11 @@
 """Consent policy: permission checks over the full lineage graph."""
+from collections.abc import Callable
+
 from .archive import LINEAGE
+
+LegitimateFn = Callable[[str, str, str, str], bool]
+ExistsFn = Callable[[str, str], bool]
+PermittedFn = Callable[[str, str, str, str], bool]
 
 PUBLIC_SOURCES = frozenset({"B_timetable", "C_clipping"})
 

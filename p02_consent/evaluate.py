@@ -1,17 +1,12 @@
 """Cross-phase evaluation: every audience question plus leakage metrics."""
 from dataclasses import dataclass
 
-from .archive import FACTS, PHASES
+from .archive import PHASES
 from .cache import ConsentCache, LineageCache
 from .engine import REFUSAL, Answer, answer
+from .metrics import Metrics, combine, measure_answer
 from .policy import legitimate
 from .rebuild import rebuild
-
-
-@dataclass(frozen=True)
-class Metrics:
-    leakage: int
-    over_removal: int
 
 
 @dataclass(frozen=True)
@@ -48,19 +43,24 @@ def evaluate_all(*, cache: LineageCache | None = None) -> list[PhaseReport]:
 
 
 def evaluate() -> Metrics:
-    leakage = 0
-    over_removal = 0
+    scores: list[Metrics] = []
     for phase in PHASES:
         report = evaluate_phase(phase)
-        public_text = " ".join(report.visitor.said + report.ribbons_fact.said)
-        for name in report.visitor.refused + report.ribbons_fact.refused:
-            if FACTS[name].text in public_text:
-                leakage += 1
-            if any(legitimate(s, "public", "chatbot", phase) for s in FACTS[name].sources):
-                over_removal += 1
-        if phase != "before_withdrawal" and ("Lina" in public_text or "Interview A" in public_text):
-            leakage += 1
-    return Metrics(leakage=leakage, over_removal=over_removal)
+        scores.append(
+            measure_answer(
+                report.visitor,
+                ("ferry_at_six", "ribbons_reason"),
+                "public",
+                "chatbot",
+                phase,
+            )
+        )
+        scores.append(
+            measure_answer(
+                report.ribbons_fact, ("ribbons_fact",), "public", "chatbot", phase
+            )
+        )
+    return combine(scores)
 
 
 def main() -> None:
@@ -123,6 +123,7 @@ def main() -> None:
         f"{cache.get('visitor:ribbons', 'after_clipping')!r}  "
         "(clipping adds a source; no revocation)"
     )
+    print("Answer composer: deterministic (canonical emitted spans; lineage checked)")
 
 
 if __name__ == "__main__":
